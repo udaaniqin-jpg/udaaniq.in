@@ -6,10 +6,8 @@ export default async function handler(req, res) {
 
   const secret = process.env.WEBHOOK_SECRET;
 
-  if (
-    !secret ||
-    req.headers["x-telegram-bot-api-secret-token"] !== secret
-  ) {
+  if (req.headers["x-telegram-bot-api-secret-token"] !== secret) {
+    console.log("SECRET MISMATCH");
     return res.status(401).send("Unauthorized");
   }
 
@@ -17,44 +15,38 @@ export default async function handler(req, res) {
   const chatId = req.body?.message?.chat?.id;
   const message = req.body?.message?.text;
 
-  if (!token || !chatId) {
-    return res.status(200).send("OK");
+  if (!token) {
+    console.log("BOT TOKEN MISSING");
+    return res.status(500).send("Bot token missing");
   }
 
   if (message === "/start" || message?.startsWith("/start ")) {
-    const text = `🎓 Welcome to UdaanIQ.in!
-
-Our mission is to empower everyone with technical knowledge and help them grow, learn, and move forward in the world of technology.
-
-🚀 Learn. Grow. Achieve.
-
-Your journey towards a brighter technological future starts here!`;
-
-    await fetch(
+    const response = await fetch(
       `https://api.telegram.org/bot${token}/sendMessage`,
       {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: chatId,
-          text,
+          text: "🎓 Welcome to UdaanIQ.in!\n\n🚀 Learn. Grow. Achieve.",
           reply_markup: {
-            inline_keyboard: [
-              [
-                {
-                  text: "📚 Open Your Learning Platform",
-                  web_app: {
-                    url: "https://udaaniqin.vercel.app"
-                  }
-                }
-              ]
-            ]
+            inline_keyboard: [[
+              {
+                text: "📚 Open Your Learning Platform",
+                web_app: { url: "https://udaaniqin.vercel.app" }
+              }
+            ]]
           }
         })
       }
     );
+
+    const result = await response.json();
+    console.log("TELEGRAM RESPONSE:", result);
+
+    if (!response.ok) {
+      return res.status(502).send("Telegram sendMessage failed");
+    }
   }
 
   return res.status(200).send("OK");
