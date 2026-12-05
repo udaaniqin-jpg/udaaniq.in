@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1030">
+<title>Udaaniq.in | Under Construction</title>
+<style>
+  :root{--navy:#0d1030;--orange:#e0690f;--white:#f4f4fb;--muted:#9a9fcb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:32px 22px;text-align:center;
+    font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:radial-gradient(800px 480px at 50% -10%,#1d2260 0%,transparent 65%),var(--navy);
+    color:var(--white);line-height:1.6;
+  }
+  main{max-width:460px}
+  .logo{width:120px;display:block;margin:0 auto 18px}
+  .logo .arrow,.logo .dot{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+  .logo .dot{animation-delay:.15s}
+  @keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+  h1{font-size:clamp(2.2rem,9vw,2.8rem);letter-spacing:-.02em;line-height:1.1}
+  h1 span{color:var(--orange)}
+  h2{margin-top:22px;font-size:1.35rem;font-weight:600}
+  p{margin-top:10px;color:var(--muted);font-size:1.02rem}
+  .cta{
+    display:inline-block;margin-top:30px;padding:14px 28px;border-radius:12px;
+    background:var(--orange);color:#fff;font-weight:600;text-decoration:none;
+    transition:background .15s,transform .15s;
+  }
+  .cta:hover{background:#f07a1c;transform:translateY(-2px)}
+  .cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.logo .arrow,.logo .dot{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="390 940 310 320" role="img" aria-label="Udaaniq logo" xmlns="http://www.w3.org/2000/svg">
+    <circle class="dot" cx="424" cy="999" r="14" fill="#e0690f"/>
+    <path class="arrow" d="M548 1031 L613 970 L678 1031" fill="none" stroke="#e0690f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M425 1089 V1122 A94 94 0 0 0 613 1122 V1044" fill="none" stroke="#fff" stroke-width="48" stroke-linecap="round"/>
+  </svg>
+
+  <h1>Udaaniq<span>.in</span></h1>
+  <h2>Our website is under construction</h2>
+  <p>We are building something new for students. We will be live very soon.</p>
+
+  
+  <a class="cta" href="https://wa.me/919630042516?text=Hello%20Udaaniq" target="_blank" rel="noopener">Contact us on WhatsApp</a>
+</main>
+</body>
+</html>
