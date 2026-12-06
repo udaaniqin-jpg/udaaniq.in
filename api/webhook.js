@@ -123,14 +123,14 @@ export default async function handler(req, res) {
         `Telegram Username: ${data.username}\n` +
         `Class: ${data.studentClass}\n` +
         `School: ${data.school}\n\n` +
-        `🎓 Welcome to UdaanIQ.in!\n\n` +
+        `🎓Welcome to Udaaniq.in!\n\n` +
         `Our mission is to teach every school student about technology, develop their skills, and help them move forward towards a brighter future.\n\n` +
         `Learn. Explore. Grow. Achieve.\n\n` +
         `Your journey towards a smarter and more successful future starts here!`,
         {
           inline_keyboard: [[
             {
-              text: "📚 Open Your Learning Platform",
+              text: "📚Open Your Learning Platform",
               web_app: {
                 url: "https://udaaniqin.vercel.app"
               }
