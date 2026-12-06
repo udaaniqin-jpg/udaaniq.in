@@ -18,7 +18,7 @@ export default async function handler(req, res) {
   }
 
   if (message === "/start" || message?.startsWith("/start ")) {
-    const text = `🎓 Welcome to UdaanIQ.in!
+    const text = `🎓 Welcome to Udaaniq.in!
 
 🚀 We aim to help every student learn new technologies, develop their skills, and move forward towards a brighter future.
 
