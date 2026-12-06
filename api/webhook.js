@@ -39,11 +39,12 @@ export default async function handler(req, res) {
       body: JSON.stringify(command)
     });
 
-    if (!response.ok) {
-      throw new Error("Redis request failed");
+    const result = await response.json();
+
+    if (!response.ok || result.error) {
+      throw new Error(result.error || "Redis request failed");
     }
 
-    const result = await response.json();
     return result.result;
   }
 
@@ -57,13 +58,22 @@ export default async function handler(req, res) {
       body.reply_markup = keyboard;
     }
 
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(body)
-    });
+    const response = await fetch(
+      `https://api.telegram.org/bot${token}/sendMessage`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(body)
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.description || "Telegram message failed");
+    }
   }
 
   try {
@@ -71,13 +81,21 @@ export default async function handler(req, res) {
       await redis([
         "SET",
         key,
-        JSON.stringify({ step: "name", username }),
+        JSON.stringify({
+          step: "name",
+          username
+        }),
         "EX",
         86400
       ]);
 
       await sendMessage(
-        "🎓 Welcome to UdaanIQ.in!\n\nLet's get you registered.\n\nPlease enter your full name:"
+        "🎓 Welcome to UdaanIQ.in!\n\n" +
+        "We are excited to welcome you to our learning community.\n\n" +
+        "🚀 Our mission is to help every school student learn technology, develop new skills, and move towards a brighter future.\n\n" +
+        "🤝 To join UdaanIQ.in and become a part of our learning community, please complete your student registration.\n\n" +
+        "Let's get started!\n\n" +
+        "📝 Please enter your full name:"
       );
 
       return res.status(200).send("OK");
@@ -86,7 +104,9 @@ export default async function handler(req, res) {
     const saved = await redis(["GET", key]);
 
     if (!saved) {
-      await sendMessage("Please type /start to begin your registration.");
+      await sendMessage(
+        "Please type /start to begin your UdaanIQ.in registration."
+      );
       return res.status(200).send("OK");
     }
 
@@ -96,14 +116,34 @@ export default async function handler(req, res) {
       data.name = text;
       data.step = "class";
 
-      await redis(["SET", key, JSON.stringify(data), "EX", 86400]);
-      await sendMessage("Which class are you studying in?");
+      await redis([
+        "SET",
+        key,
+        JSON.stringify(data),
+        "EX",
+        86400
+      ]);
+
+      await sendMessage(
+        "Thank you!\n\nWhich class are you currently studying in?"
+      );
+
     } else if (data.step === "class") {
       data.studentClass = text;
       data.step = "school";
 
-      await redis(["SET", key, JSON.stringify(data), "EX", 86400]);
-      await sendMessage("What is the name of your school?");
+      await redis([
+        "SET",
+        key,
+        JSON.stringify(data),
+        "EX",
+        86400
+      ]);
+
+      await sendMessage(
+        "Great!\n\nPlease enter the name of your school."
+      );
+
     } else if (data.step === "school") {
       data.school = text;
 
@@ -118,19 +158,20 @@ export default async function handler(req, res) {
       await redis(["DEL", key]);
 
       await sendMessage(
-        `✅ Registration Completed Successfully!\n\n` +
+        "✅ STUDENT REGISTRATION COMPLETED!\n\n" +
+        "📋 Your Registration Details:\n\n" +
         `Name: ${data.name}\n` +
         `Telegram Username: ${data.username}\n` +
         `Class: ${data.studentClass}\n` +
         `School: ${data.school}\n\n` +
-        `🎓Welcome to Udaaniq.in!\n\n` +
-        `Our mission is to teach every school student about technology, develop their skills, and help them move forward towards a brighter future.\n\n` +
-        `Learn. Explore. Grow. Achieve.\n\n` +
-        `Your journey towards a smarter and more successful future starts here!`,
+        "🎓 Welcome to UdaanIQ.in!\n\n" +
+        "Our mission is to empower every school student with technical knowledge, practical skills, and opportunities to build a brighter future.\n\n" +
+        "🚀 Learn. Explore. Grow. Achieve.\n\n" +
+        "Your journey towards a smarter and more successful future starts here!",
         {
           inline_keyboard: [[
             {
-              text: "📚Open Your Learning Platform",
+              text: "📚 Open Your Learning Platform",
               web_app: {
                 url: "https://udaaniqin.vercel.app"
               }
@@ -141,6 +182,7 @@ export default async function handler(req, res) {
     }
 
     return res.status(200).send("OK");
+
   } catch (error) {
     console.error("Registration error:", error);
     return res.status(200).send("OK");
