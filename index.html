@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Udaaniq.in – Student Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="splash" class="splash-screen">
+    <div class="splash-inner">
+      <div class="splash-mark">
+        <svg width="78" viewBox="0 0 34 38">
+          <circle cx="5" cy="8" r="3.4" fill="#e8690b"/>
+          <path d="M5 14v9a10 10 0 0020 0V14" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+          <path d="M19 11l6-6 6 6" fill="none" stroke="#e8690b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="splash-brand">Udaaniq<span>.in</span></div>
+      <div class="splash-track"><div class="splash-bar"></div></div>
+      <div class="splash-lbl">LOADING</div>
+    </div>
+  </div>
+
+  <header>
+    <a class="logo" href="#home">
+      <svg width="34" viewBox="0 0 34 38">
+        <circle cx="5" cy="8" r="3.4" fill="#e8690b"/>
+        <path d="M5 14v9a10 10 0 0020 0V14" fill="none" stroke="#0f1d4d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M19 11l6-6 6 6" fill="none" stroke="#e8690b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Udaan<i>iq</i>.in</span>
+    </a>
+    <nav id="nav">
+      <a href="#home">Home</a>
+      <a href="#courses">My Courses</a>
+      <a href="#tests">My Tests</a>
+      <a href="#social">Go Social</a>
+      <a href="#alumni">Alumni</a>
+      <a href="#profile">Profile</a>
+    </nav>
+    <a class="mini" id="mini" href="#profile" title="My Profile"></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <script src="js/config.js"></script>
+  <main id="app"></main>
+  <div id="toast" class="toast"></div>
+
+  <script src="js/courses.js"></script>
+  <script src="js/tests.js"></script>
+  <script src="js/app.js"></script>
+  <script type="module" src="js/firebase.js"></script>
+</body>
+</html>
