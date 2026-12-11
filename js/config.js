@@ -1,0 +1,1 @@
+window.FIREBASE_CONFIG={apiKey:"AIzaSyDgfap43JQd_7AcUQXzANTZ22MzhH-szzg",authDomain:"uddaniq.firebaseapp.com",projectId:"uddaniq",storageBucket:"uddaniq.firebasestorage.app",messagingSenderId:"429996136666",appId:"1:429996136666:web:230a66475e28265126ede3"};
